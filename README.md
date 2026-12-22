@@ -4,7 +4,8 @@ In Bahasa Indonesia, *buatin* means **"to make"**. This is a small repository fo
 
 ## Status
 
-- [ ] Implementing bigram character-level modeling
+- [x] Bigram character-level counting, smoothing, sampling, and CLI (`src/buatin/bigram.py`)
+- [ ] Next: neural bigram / MLP character-level model
 
 ## Requirements
 
@@ -13,8 +14,18 @@ In Bahasa Indonesia, *buatin* means **"to make"**. This is a small repository fo
 
 ## Setup
 
-Clone the repository and sync dependencies into a virtual environment:
+Clone the repository and sync dependencies into `.venv`:
 
 ```bash
 uv sync
+```
 
+## Usage
+
+```bash 
+# Save sampled names to a file with a fixed seed
+uv run -m buatin.bigram --input nama.txt --samples 50 --seed 42 --output test.txt
+
+# Show all CLI options
+uv run -m buatin.bigram --help
+```
